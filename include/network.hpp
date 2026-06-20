@@ -1,21 +1,20 @@
 #pragma once
-
+#include <cstdint>
 #include <string>
 #include <vector>
-#include <cstdint>
 
-using namespace std;
+void send_all(int fd, const uint8_t *buf, size_t len);
 
-// send and recieve
-void send_all(int fd, const uint8_t* buf, size_t len);
-void recv_all(int fd, uint8_t* buf, size_t len);
+void recv_all(int fd, uint8_t *buf, size_t len);
 
+void send_frame(int fd, const std::vector<uint8_t> &data);
 
-// framing
-void send_frame(int fd, const vector<uint8_t>& data);
-vector<uint8_t> recv_frame(int fd);
-uint8_t recv_u64(int fd);
+std::vector<uint8_t> recv_frame(int fd);
 
-// server
-int create_server(uint8_t port);
-int connect_to(const string& host, uint16_t port);
+void send_u64(int fd, uint64_t val);
+
+uint64_t recv_u64(int fd);
+
+int create_server(uint16_t port);
+
+int connect_to(const std::string &host, uint16_t port);
